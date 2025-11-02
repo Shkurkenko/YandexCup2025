@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sandbox</title>
+    <style>
+      :root {
+        --x-length: 1200px;
+        --w-width: 40px;
+        --r-radius: 100;
+        --phi-deg: 0deg;
+        --depth: 1000;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: black;
+      }
+
+      #root {
+        position: relative;
+        display: flex;
+        justify-content: space-around;
+      }
+
+      .x-axis {
+        width: var(--x-length);
+        height: 2px;
+        background-color: blanchedalmond;
+        position: absolute;
+      }
+
+      .wrapper {
+        outline: 1px dotted lightgreen;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .letter {
+        width: var(--w-width);
+        height: var(--w-width);
+        display: grid;
+        grid-template-columns: repeat(6, calc(var(--w-width) / 8));
+        place-self: center;
+        place-items: center;
+      }
+
+      .pixel {
+        width: calc(var(--w-width) / 8);
+        height: calc(var(--w-width) / 8);
+        background-color: rgba(255, 255, 255, 0.2);
+        transform: translate(
+          calc(sin(var(--phi-deg) * width)),
+          calc(cos(var(--phi-deg) * height))
+        );
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="root">
+      <div class="x-axis"></div>
+      <div class="wrapper" id="wrapper-0" data-testid="wrapper-0">
+        <div
+          class="letter"
+          id="letter-0-0"
+          data-testid="letter-0-0"
+          data-checked="true"
+        ></div>
+        <div
+          class="letter"
+          id="letter-0-1"
+          data-testid="letter-0-1"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-0-2"
+          data-testid="letter-0-2"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-0-3"
+          data-testid="letter-0-3"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-0-4"
+          data-testid="letter-0-4"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-0-5"
+          data-testid="letter-0-5"
+          data-checked="false"
+        ></div>
+      </div>
+      <div class="wrapper" id="wrapper-1" data-testid="wrapper-1">
+        <div
+          class="letter"
+          id="letter-1-0"
+          data-testid="letter-1-0"
+          data-checked="true"
+        ></div>
+        <div
+          class="letter"
+          id="letter-1-1"
+          data-testid="letter-1-1"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-1-2"
+          data-testid="letter-1-2"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-1-3"
+          data-testid="letter-1-3"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-1-4"
+          data-testid="letter-1-4"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-1-5"
+          data-testid="letter-1-5"
+          data-checked="false"
+        ></div>
+      </div>
+      <div class="wrapper" id="wrapper-2" data-testid="wrapper-2">
+        <div
+          class="letter"
+          id="letter-2-0"
+          data-testid="letter-2-0"
+          data-checked="true"
+        ></div>
+        <div
+          class="letter"
+          id="letter-2-1"
+          data-testid="letter-2-1"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-2-2"
+          data-testid="letter-2-2"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-2-3"
+          data-testid="letter-2-3"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-2-4"
+          data-testid="letter-2-4"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-2-5"
+          data-testid="letter-2-5"
+          data-checked="false"
+        ></div>
+      </div>
+      <div class="wrapper" id="wrapper-3" data-testid="wrapper-3">
+        <div
+          class="letter"
+          id="letter-3-0"
+          data-testid="letter-3-0"
+          data-checked="true"
+        ></div>
+        <div
+          class="letter"
+          id="letter-3-1"
+          data-testid="letter-3-1"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-3-2"
+          data-testid="letter-3-2"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-3-3"
+          data-testid="letter-3-3"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-3-4"
+          data-testid="letter-3-4"
+          data-checked="false"
+        ></div>
+        <div
+          class="letter"
+          id="letter-3-5"
+          data-testid="letter-3-5"
+          data-checked="false"
+        ></div>
+      </div>
+    </div>
+  </body>
+  <script>
+    function createPixel(parentElement, checked, coords) {
+      const newPixel = document.createElement("div");
+      newPixel.classList.add("pixel");
+      newPixel.id = "pixel-" + coords.j + "-" + coords.k;
+      if (checked) newPixel.style.backgroundColor = "red";
+      parentElement.appendChild(newPixel);
+    }
+
+    function drawLetter(position, letter, letterMap) {
+      const currentLetter = letterMap[letter];
+
+      const parentWrapper = document.getElementById("wrapper-" + position);
+      for (let i = 0; i < currentLetter.length; i++) {
+        for (let j = 0; j < currentLetter[i].length; j++) {
+          const parentLetter = document.getElementById(
+            "letter-" + position + "-" + i
+          );
+          if (parentLetter.dataset.checked !== "true")
+            parentLetter.style.display = "none";
+          for (let k = 0; k < currentLetter[i][j].length; k++) {
+            const currentCoords = { i, j, k };
+            createPixel(
+              parentLetter,
+              currentLetter[i][j][k] === 1,
+              currentCoords
+            );
+          }
+        }
+      }
+    }
+
+    function solution(name, length, w, r, letters) {
+      document.documentElement.style.setProperty("--x-length", `${length}px`);
+      document.documentElement.style.setProperty("--w-width", `${w}px`);
+      document.documentElement.style.setProperty("--r-radius", `${r}px`);
+
+      document.querySelectorAll(".wrapper").addEventListener("hover", (e) => {
+        e.preventDefault();
+        console.log("start animation");
+      });
+
+      document.querySelectorAll(".letter").addEventListener("click", (e) => {
+        e.preventDefault();
+        console.log("Slelect");
+      });
+
+      for (let i = 0; i < name.length; i++) {
+        drawLetter(i, name[i], letters);
+      }
+    }
+
+    const letters = {
+      a: [
+        [
+          [0, 0, 1, 1, 0, 0],
+          [0, 1, 0, 0, 1, 0],
+          [1, 0, 0, 0, 0, 1],
+          [1, 1, 1, 1, 1, 1],
+          [1, 0, 0, 0, 0, 1],
+          [1, 0, 0, 0, 0, 1],
+          [1, 0, 0, 0, 0, 1],
+          [1, 0, 0, 0, 0, 1],
+        ],
+        [
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 1, 1, 0, 0],
+          [0, 1, 0, 0, 1, 0],
+          [0, 1, 1, 1, 1, 0],
+          [0, 1, 0, 0, 1, 0],
+          [0, 1, 0, 0, 1, 0],
+        ],
+        [
+          [0, 0, 1, 1, 0, 0],
+          [0, 1, 0, 0, 1, 0],
+          [0, 1, 1, 1, 1, 0],
+          [0, 1, 0, 0, 1, 0],
+          [0, 1, 0, 0, 1, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+        ],
+        [
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 1, 1, 1, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+        ],
+        [
+          [0, 0, 1, 0, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 1, 1, 1, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+        ],
+        [
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 1, 1, 1, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+        ],
+      ],
+      m: [
+        [
+          [1, 0, 0, 0, 0, 1],
+          [1, 1, 0, 0, 1, 1],
+          [1, 0, 1, 1, 0, 1],
+          [1, 0, 0, 0, 0, 1],
+          [1, 0, 0, 0, 0, 1],
+          [1, 0, 0, 0, 0, 1],
+          [1, 0, 0, 0, 0, 1],
+          [1, 0, 0, 0, 0, 1],
+        ],
+        [
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 1, 0, 0, 1, 0],
+          [0, 1, 1, 1, 1, 0],
+          [0, 1, 0, 0, 1, 0],
+          [0, 1, 0, 0, 1, 0],
+          [0, 1, 0, 0, 1, 0],
+        ],
+        [
+          [0, 1, 0, 0, 1, 0],
+          [0, 1, 1, 1, 1, 0],
+          [0, 1, 0, 0, 1, 0],
+          [0, 1, 0, 0, 1, 0],
+          [0, 1, 0, 0, 1, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+        ],
+        [
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 1, 1, 1, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+        ],
+        [
+          [0, 1, 0, 1, 0, 0],
+          [0, 1, 1, 1, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+        ],
+        [
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 1, 1, 1, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+        ],
+      ],
+      r: [
+        [
+          [1, 1, 1, 1, 0, 0],
+          [1, 0, 0, 0, 1, 0],
+          [1, 0, 0, 0, 1, 0],
+          [1, 1, 1, 1, 0, 0],
+          [1, 0, 0, 1, 0, 0],
+          [1, 0, 0, 0, 1, 0],
+          [1, 0, 0, 0, 1, 0],
+          [1, 0, 0, 0, 0, 1],
+        ],
+        [
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 1, 1, 1, 0, 0],
+          [0, 1, 0, 0, 1, 0],
+          [0, 1, 1, 1, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 1, 0, 0, 1, 0],
+        ],
+        [
+          [0, 1, 1, 1, 0, 0],
+          [0, 1, 0, 0, 1, 0],
+          [0, 1, 1, 1, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 1, 0, 0, 1, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+        ],
+        [
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 1, 1, 1, 0, 0],
+          [0, 1, 1, 0, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+        ],
+        [
+          [0, 1, 1, 1, 0, 0],
+          [0, 1, 1, 0, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+        ],
+        [
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 1, 1, 1, 0, 0],
+          [0, 1, 1, 0, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+        ],
+      ],
+      y: [
+        [
+          [1, 0, 0, 0, 1, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+        ],
+        [
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+        ],
+        [
+          [0, 1, 0, 1, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+        ],
+        [
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+        ],
+        [
+          [0, 1, 0, 1, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+        ],
+        [
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 1, 0, 1, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 0, 1, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+          [0, 0, 0, 0, 0, 0],
+        ],
+      ],
+    };
+
+    solution("mary", 800, 120, 200, letters);
+  </script>
+</html>

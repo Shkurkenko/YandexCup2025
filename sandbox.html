@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandbox</title>
+    <style>
+        :root {
+            --x-length: 1200px;
+            --w-width: 40px;
+            --depth: 1000;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: black;
+        }
+
+        #root {
+            position: relative;
+        }
+
+        .x-axis {
+            width: var(--x-length);
+            height: 2px;
+            background-color: blanchedalmond;
+        }
+
+        .wrapper {
+            outline: 1px dotted lightgreen;
+        }
+
+        .letter {
+            width: var(--w-width);
+            height: var(--w-width);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root">
+        <div class="x-axis"></div>
+        <div class="wrapper" id="wrapper-0" data-testid="wrapper-0">
+            <div class="letter" id="letter-0-0" data-testid="letter-0-0" data-checked="true">
+            </div>
+            <div class="letter" id="letter-0-1" data-testid="letter-0-1" data-checked="false">
+            </div>
+            <div class="letter" id="letter-0-2" data-testid="letter-0-2" data-checked="false">
+            </div>
+            <div class="letter" id="letter-0-3" data-testid="letter-0-3" data-checked="false">
+            </div>
+            <div class="letter" id="letter-0-4" data-testid="letter-0-4" data-checked="false">
+            </div>
+            <div class="letter" id="letter-0-5" data-testid="letter-0-5" data-checked="false">
+            </div>
+        </div>
+        <div class="wrapper" id="wrapper-1" data-testid="wrapper-1">
+            <div class="letter" id="letter-1-0" data-testid="letter-1-0" data-checked="true">
+            </div>
+            <div class="letter" id="letter-1-1" data-testid="letter-1-1" data-checked="false">
+            </div>
+            <div class="letter" id="letter-1-2" data-testid="letter-1-2" data-checked="false">
+            </div>
+            <div class="letter" id="letter-1-3" data-testid="letter-1-3" data-checked="false">
+            </div>
+            <div class="letter" id="letter-1-4" data-testid="letter-1-4" data-checked="false">
+            </div>
+            <div class="letter" id="letter-1-5" data-testid="letter-1-5" data-checked="false">
+            </div>
+        </div>
+        <div class="wrapper" id="wrapper-2" data-testid="wrapper-2">
+            <div class="letter" id="letter-2-0" data-testid="letter-2-0" data-checked="true">
+            </div>
+            <div class="letter" id="letter-2-1" data-testid="letter-2-1" data-checked="false">
+            </div>
+            <div class="letter" id="letter-2-2" data-testid="letter-2-2" data-checked="false">
+            </div>
+            <div class="letter" id="letter-2-3" data-testid="letter-2-3" data-checked="false">
+            </div>
+            <div class="letter" id="letter-2-4" data-testid="letter-2-4" data-checked="false">
+            </div>
+            <div class="letter" id="letter-2-5" data-testid="letter-2-5" data-checked="false">
+            </div>
+        </div>
+        <div class="wrapper" id="wrapper-3" data-testid="wrapper-3">
+            <div class="letter" id="letter-3-0" data-testid="letter-3-0" data-checked="true">
+            </div>
+            <div class="letter" id="letter-3-1" data-testid="letter-3-1" data-checked="false">
+            </div>
+            <div class="letter" id="letter-3-2" data-testid="letter-3-2" data-checked="false">
+            </div>
+            <div class="letter" id="letter-3-3" data-testid="letter-3-3" data-checked="false">
+            </div>
+            <div class="letter" id="letter-3-4" data-testid="letter-3-4" data-checked="false">
+            </div>
+            <div class="letter" id="letter-3-5" data-testid="letter-3-5" data-checked="false">
+            </div>
+        </div>
+    </div>
+
+</body>
+<script>
+    function solution(name, length, w, r, letters) {
+        document.documentElement.style.setProperty('--x-length', `${length}px`);
+        document.documentElement.style.setProperty('--w-width', `${w}px`);
+
+        // your code here
+    }
+
+    const letters = {
+            "a": [
+                [
+                [0, 0, 1, 1, 0, 0]
+                ,[0, 1, 0, 0, 1, 0]
+                ,[1, 0, 0, 0, 0, 1]
+                ,[1, 1, 1, 1, 1, 1]
+                ,[1, 0, 0, 0, 0, 1]
+                ,[1, 0, 0, 0, 0, 1]
+                ,[1, 0, 0, 0, 0, 1]
+                ,[1, 0, 0, 0, 0, 1]
+
+                ],[
+                [0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 1, 1, 0, 0]
+                ,[0, 1, 0, 0, 1, 0]
+                ,[0, 1, 1, 1, 1, 0]
+                ,[0, 1, 0, 0, 1, 0]
+                ,[0, 1, 0, 0, 1, 0]
+
+                ],[
+                [0, 0, 1, 1, 0, 0]
+                ,[0, 1, 0, 0, 1, 0]
+                ,[0, 1, 1, 1, 1, 0]
+                ,[0, 1, 0, 0, 1, 0]
+                ,[0, 1, 0, 0, 1, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+
+                ],[
+                [0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 1, 1, 1, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+
+                ],[
+                [0, 0, 1, 0, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 1, 1, 1, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+
+                ],[
+                [0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 1, 1, 1, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+
+                ]
+                ],
+            "m": [
+                [
+                [1, 0, 0, 0, 0, 1]
+                ,[1, 1, 0, 0, 1, 1]
+                ,[1, 0, 1, 1, 0, 1]
+                ,[1, 0, 0, 0, 0, 1]
+                ,[1, 0, 0, 0, 0, 1]
+                ,[1, 0, 0, 0, 0, 1]
+                ,[1, 0, 0, 0, 0, 1]
+                ,[1, 0, 0, 0, 0, 1]
+
+                ],[
+                [0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 1, 0, 0, 1, 0]
+                ,[0, 1, 1, 1, 1, 0]
+                ,[0, 1, 0, 0, 1, 0]
+                ,[0, 1, 0, 0, 1, 0]
+                ,[0, 1, 0, 0, 1, 0]
+
+                ],[
+                [0, 1, 0, 0, 1, 0]
+                ,[0, 1, 1, 1, 1, 0]
+                ,[0, 1, 0, 0, 1, 0]
+                ,[0, 1, 0, 0, 1, 0]
+                ,[0, 1, 0, 0, 1, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+
+                ],[
+                [0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 1, 1, 1, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+
+                ],[
+                [0, 1, 0, 1, 0, 0]
+                ,[0, 1, 1, 1, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+
+                ],[
+                [0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 1, 1, 1, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+
+                ]
+                ],
+            "r": [
+                [
+                [1, 1, 1, 1, 0, 0]
+                ,[1, 0, 0, 0, 1, 0]
+                ,[1, 0, 0, 0, 1, 0]
+                ,[1, 1, 1, 1, 0, 0]
+                ,[1, 0, 0, 1, 0, 0]
+                ,[1, 0, 0, 0, 1, 0]
+                ,[1, 0, 0, 0, 1, 0]
+                ,[1, 0, 0, 0, 0, 1]
+
+                ],[
+                [0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 1, 1, 1, 0, 0]
+                ,[0, 1, 0, 0, 1, 0]
+                ,[0, 1, 1, 1, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 1, 0, 0, 1, 0]
+
+                ],[
+                [0, 1, 1, 1, 0, 0]
+                ,[0, 1, 0, 0, 1, 0]
+                ,[0, 1, 1, 1, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 1, 0, 0, 1, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+
+                ],[
+                [0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 1, 1, 1, 0, 0]
+                ,[0, 1, 1, 0, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+
+                ],[
+                [0, 1, 1, 1, 0, 0]
+                ,[0, 1, 1, 0, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+
+                ],[
+                [0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 1, 1, 1, 0, 0]
+                ,[0, 1, 1, 0, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+
+                ]
+                ],
+            "y": [
+                [
+                [1, 0, 0, 0, 1, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+
+                ],[
+                [0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+
+                ],[
+                [0, 1, 0, 1, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+
+                ],[
+                [0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+
+                ],[
+                [0, 1, 0, 1, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+
+                ],[
+                [0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 1, 0, 1, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 0, 1, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+                ,[0, 0, 0, 0, 0, 0]
+
+                ]
+                ]
+
+        }
+
+    solution('mary', 800, 60, 100, letters);
+</script>
+
+</html>
